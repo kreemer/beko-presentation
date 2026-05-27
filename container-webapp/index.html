@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure Container Instances Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #ffffff;
+    }
+
+    .container {
+      text-align: center;
+      padding: 3rem 4rem;
+      max-width: 900px;
+    }
+
+    .icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      animation: spin 6s linear infinite;
+    }
+
+    @keyframes spin {
+      0%   { transform: rotate(0deg) scale(1); }
+      50%  { transform: rotate(180deg) scale(1.1); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .subtitle {
+      font-size: 1.4rem;
+      opacity: 0.85;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 1.8rem 1.5rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .card .card-icon { font-size: 2.2rem; margin-bottom: 0.75rem; }
+    .card h3         { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .card p          { font-size: 0.9rem; opacity: 0.8; line-height: 1.5; }
+
+    .deploy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      text-align: left;
+    }
+
+    .steps {
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+    }
+
+    .steps h2 {
+      font-size: 1.15rem;
+      margin-bottom: 1.25rem;
+      text-align: center;
+      opacity: 0.9;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.95rem;
+    }
+
+    .step:last-child { margin-bottom: 0; }
+
+    .step-num {
+      background: #e94560;
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 50%;
+      width: 32px; height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      margin-top: 1px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e94560;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 0.5rem 1.5rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    code {
+      background: rgba(0,0,0,0.35);
+      border-radius: 6px;
+      padding: 0.15em 0.45em;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      opacity: 0.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">🐳</div>
+    <h1>Container auf Azure!</h1>
+    <p class="subtitle">Läuft als Docker-Container in Azure Container Instances 🚀</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">📦</div>
+        <h3>Containerisiert</h3>
+        <p>Die App läuft in einem Docker-Image, das auf GHCR veröffentlicht wird.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Schnell gestartet</h3>
+        <p>Azure Container Instances starten Container in Sekunden – ohne Cluster.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>CI/CD mit GitHub</h3>
+        <p>GitHub Actions baut und pusht das Image automatisch bei jedem Push.</p>
+      </div>
+    </div>
+
+    <div class="deploy-grid">
+      <div class="steps">
+        <h2>🐙 Schritt 1 – Image bauen &amp; pushen</h2>
+        <div class="step">
+          <div class="step-num">1</div>
+          <span>Code pushen → GitHub Actions startet automatisch</span>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <span>Docker-Image wird gebaut und zu <strong>GHCR</strong> gepusht</span>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <span>Image verfügbar unter <code>ghcr.io/&lt;owner&gt;/&lt;repo&gt;</code></span>
+        </div>
+      </div>
+
+      <div class="steps">
+        <h2>☁️ Schritt 2 – ACI deployen</h2>
+        <div class="step">
+          <div class="step-num">1</div>
+          <span>Azure Container Instance im Portal oder per CLI erstellen</span>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <span>GHCR-Image als Quelle angeben: <code>ghcr.io/&lt;owner&gt;/&lt;repo&gt;:latest</code></span>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <span>Port <strong>80</strong> freigeben – fertig! 🎉</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="badge">Deployed mit Azure Container Instances</div>
+    <p class="footer-note">Microsoft Azure · Container Instances · GitHub Container Registry · nginx</p>
+  </div>
+</body>
+</html>
